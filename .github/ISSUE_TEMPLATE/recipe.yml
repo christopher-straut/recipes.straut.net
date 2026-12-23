@@ -1,0 +1,32 @@
+name: Share a recipe
+description: Tell us about it and we'll write it up.
+title: "New recipe"
+body:
+  - type: markdown
+    attributes:
+      value: Rough notes are fine. We'll write it up for the site, and ask you here if we have a question. Anyone can read and use whatever you send.
+  - type: input
+    id: name
+    attributes:
+      label: What's it called?
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: How do you make it?
+      description: What goes in it and what you do, as best you remember. You can also add a photo of a recipe card, or a link if it's from a website.
+    validations:
+      required: true
+  - type: input
+    id: from
+    attributes:
+      label: Where's it from?
+      description: If it came from someone special, we'll put their name in the title, like "Grandma's Chili". Leave this blank if you're not sure.
+  - type: input
+    id: shared_by
+    attributes:
+      label: What's your first name?
+      description: It goes on the recipe, after "Shared by".
+    validations:
+      required: true

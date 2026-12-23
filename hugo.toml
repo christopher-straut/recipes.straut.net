@@ -1,0 +1,15 @@
+baseURL = "https://recipes.straut.net/"
+locale = "en-us"
+title = "Recipes We Like"
+
+# Recipes are sorted and filtered on the home page, so there are no tag pages.
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+# The JSON version of the home page is the data the search box looks through.
+[outputs]
+  home = ["html", "json"]
+
+[params]
+  shareLink = "https://github.com/christopher-straut/recipes.straut.net/blob/main/CONTRIBUTING.md"
+  quickMinutes = 45  # Longest total time that still counts as "Quick"

@@ -1,0 +1,67 @@
+{{ define "main" }}
+{{- $recipes := (where site.RegularPages "Section" "recipes").ByTitle -}}
+
+{{- /* Work out each recipe's filters once, and which types and cuisines are in use. */ -}}
+{{- $filters := dict -}}
+{{- $used := slice -}}
+{{- range $recipes -}}
+  {{- $f := slice -}}
+  {{- if partial "is-quick.html" . }}{{ $f = $f | append "quick" }}{{ end -}}
+  {{- if eq .Params.cost 1 }}{{ $f = $f | append "cheap" }}{{ end -}}
+  {{- with .Params.health }}{{ $f = $f | append . }}{{ end -}}
+  {{- if .Params.holiday }}{{ $f = $f | append "holiday" }}{{ end -}}
+  {{- range .Params.cuisines }}{{ $f = $f | append (urlize .) }}{{ end -}}
+  {{- $filters = merge $filters (dict .RelPermalink (delimit $f " ")) -}}
+  {{- range $f }}{{ $used = $used | append . }}{{ end -}}
+  {{- range .Params.types }}{{ $used = $used | append (urlize .) }}{{ end -}}
+{{- end -}}
+
+<form class="filters" data-search="{{ with .OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}" hidden>
+  <p class="search">
+    <label for="search">Search</label>
+    <span class="box">
+      <input id="search" type="search" placeholder="Try lemon, chicken, or cinnamon" autocomplete="off">
+      <span class="said" aria-live="polite"></span>
+    </span>
+  </p>
+  {{- $rows := slice
+    (dict "label" "Show me" "names" hugo.Data.tags.types "pickOne" true)
+    (dict "label" "That are" "names" (slice "Quick" "Cheap" "Healthy" "Indulgent" "Holiday"))
+    (dict "label" "Cuisine" "names" hugo.Data.tags.cuisines "pickOne" true) }}
+  {{- range $rows }}
+  {{- $row := . }}
+  {{- $names := slice }}
+  {{- range .names }}{{ if in $used (urlize .) }}{{ $names = $names | append . }}{{ end }}{{ end }}
+  {{- if $names }}
+  <fieldset{{ if .pickOne }} data-pick-one{{ end }}>
+    <legend>{{ .label }}</legend>
+    {{- range $names }}
+    <button type="button" value="{{ urlize . }}" aria-pressed="false">{{ index (split . " & ") 0 }}</button>
+    {{- end }}
+  </fieldset>
+  {{- end }}
+  {{- end }}
+  <p class="result"><span role="status"></span> <button type="reset" hidden>Show all</button></p>
+</form>
+
+{{- range $type := hugo.Data.tags.types }}
+{{- $matches := where $recipes "Params.types" "intersect" (slice $type) }}
+{{- with $matches }}
+<section class="group">
+  <h2>{{ $type }}</h2>
+  <ul>
+    {{- range . }}
+    <li data-filters="{{ urlize $type }} {{ index $filters .RelPermalink }}">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p class="glance">
+        {{- with .Params.time }}{{ partial "duration.html" .total }}{{ with .chill }} + chilling{{ end }} · {{ end -}}
+        {{ partial "cost.html" .Params.cost -}}
+      </p>
+      <p>{{ .Description }}</p>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
+{{ end }}

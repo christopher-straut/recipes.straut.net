@@ -1,0 +1,2 @@
+{{- /* A web-sized copy of an image, never larger than the original. */ -}}
+{{- return .Resize (printf "%dx jpg q85" (int (math.Min .Width 1000))) -}}

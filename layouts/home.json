@@ -1,0 +1,11 @@
+{{- /* What the search box looks through: names, descriptions, tags, ingredients, and who shared it. Plus the jokes. */ -}}
+{{- $recipes := slice -}}
+{{- range where site.RegularPages "Section" "recipes" -}}
+  {{- $beforeSteps := index (split .RawContent "## Instructions") 0 -}}
+  {{- $text := slice .Title .Description (delimit .Params.types " ") (delimit .Params.cuisines " ") .Params.shared_by $beforeSteps -}}
+  {{- /* Recipes that need hours or a marinade turn up for the Treebeard joke. */ -}}
+  {{- $steps := index (split (delimit (after 1 (split .RawContent "## Instructions")) "") "\n## ") 0 -}}
+  {{- if findRE `(?i)\b(marinate|overnight|hours)\b` $steps 1 }}{{ $text = $text | append "treebeard" }}{{ end -}}
+  {{- $recipes = $recipes | append (dict "url" .RelPermalink "text" (delimit $text " ")) -}}
+{{- end -}}
+{{- dict "recipes" $recipes "jokes" hugo.Data.jokes | jsonify -}}

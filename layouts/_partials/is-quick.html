@@ -1,0 +1,6 @@
+{{- /* Quick means a short total time and no long chill. */ -}}
+{{- $quick := false -}}
+{{- with .Params.time -}}
+  {{- $quick = and (gt .total 0) (le .total site.Params.quickMinutes) (not .chill) -}}
+{{- end -}}
+{{- return $quick -}}

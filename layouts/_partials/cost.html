@@ -1,0 +1,2 @@
+{{- $names := slice "cheap" "moderate" "expensive" -}}
+<span aria-hidden="true">{{ strings.Repeat (int .) "$" }}</span><span class="sr">{{ index $names (sub (int .) 1) }}</span>

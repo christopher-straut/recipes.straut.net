@@ -1,0 +1,652 @@
+/* Served with the site so titles and printed cards look the same everywhere. */
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/CourierPrime-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/CourierPrime-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Parchment, moss, and rolling hills by day; the same hills after dark. */
+:root {
+  color-scheme: light;
+  --paper: #f8f5ea;
+  --ink: #2e3327;
+  --soft: #5a604f;
+  --rule: #d8d8c0;
+  --title: #37502c;
+  --green: #54733f;
+  --on-green: #fbfaf2;
+  --field: #fffdf6;
+  --sky: #e4ebd6;
+  --far-hill: #c6d5ab;
+  --near-hill: #a5bd87;
+  --ink-line: #4c6a3a;
+  --book: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, Georgia, serif;
+  --typed: "Courier Prime", "Courier New", Courier, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1e241c;
+  --ink: #e5e3d3;
+  --soft: #b2b6a1;
+  --rule: #3f4a39;
+  --title: #c5d9a8;
+  --green: #9dbb7b;
+  --on-green: #1c2319;
+  --field: #262e23;
+  --sky: #2a3529;
+  --far-hill: #33432f;
+  --near-hill: #3c4f34;
+  --ink-line: #93ae76;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.65 var(--book);
+}
+
+.wrap {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Lines the top bar up with the recipe below it. */
+.wrap.narrow {
+  max-width: 48.5rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--title);
+  font-family: var(--typed);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--title);
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Read aloud by screen readers but not shown. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hills across the top. The nearest one is the page itself. */
+.top {
+  background: var(--sky);
+}
+
+.hills {
+  display: block;
+  width: 100%;
+  height: clamp(3.25rem, 8vw, 6rem);
+}
+
+.scene {
+  position: relative;
+}
+
+.scene .hills {
+  position: relative;
+}
+
+.ink {
+  fill: none;
+  stroke: var(--ink-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.tree {
+  position: absolute;
+  width: calc(1.15rem * var(--s));
+  overflow: visible;
+}
+
+.tree .ink {
+  fill: var(--near-hill);
+}
+
+/* Bag End. The trail starts here and ends at the mountains. */
+.house {
+  position: absolute;
+  --w: clamp(4.75rem, 10.6vw, 9rem);
+  left: calc(19.5% - var(--w) * 0.41); /* Keeps the door where the trail starts */
+  bottom: 16%;
+  width: var(--w);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink-line);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.house .mound,
+.house .leaf {
+  fill: var(--near-hill);
+}
+
+.house .face,
+.house .wall,
+.house .trunk {
+  fill: var(--sky);
+}
+
+.house .wood {
+  fill: var(--green);
+}
+
+.house .frame,
+.house .pane,
+.house .step,
+.house .light {
+  fill: var(--paper);
+}
+
+.house .light {
+  stroke: none;
+}
+
+.house .planks {
+  stroke: var(--near-hill);
+  stroke-width: 1;
+}
+
+.house .bars {
+  stroke-width: 1.1;
+}
+
+.house .step,
+.house .smoke {
+  stroke-width: 1.4;
+}
+
+.mountains {
+  position: absolute;
+  right: 9%;
+  bottom: 38%;
+  width: clamp(7.5rem, 21vw, 17rem);
+}
+
+.mountains .ink {
+  fill: var(--sky);
+  stroke-width: 1.8;
+}
+
+.trail {
+  fill: none;
+  stroke: var(--ink-line);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.lost {
+  max-width: 34rem;
+  margin: 1rem auto;
+  text-align: center;
+}
+
+.lost svg {
+  width: 8rem;
+}
+
+.lost .solid {
+  fill: var(--ink-line);
+  stroke: none;
+}
+
+@media (max-width: 40rem) {
+  .few {
+    display: none;
+  }
+}
+
+.far {
+  fill: var(--far-hill);
+}
+
+.near {
+  fill: var(--near-hill);
+}
+
+.page {
+  fill: var(--paper);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+}
+
+.bar a {
+  padding: 0.5rem 0;
+  color: var(--title);
+  font: 700 1.0625rem/1.4 var(--typed);
+  text-underline-offset: 0.25em;
+}
+
+/* Light/dark switch: shows a moon by day and a sun by night. */
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--title);
+  cursor: pointer;
+}
+
+.theme svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root:not([data-theme="dark"]) .sun,
+:root[data-theme="dark"] .moon {
+  display: none;
+}
+
+.theme:hover {
+  background: var(--far-hill);
+}
+
+.top h1 {
+  font-size: clamp(1.9rem, 9.6vw, 3.75rem); /* Fits on one line on a phone */
+}
+
+.top p {
+  max-width: 36rem;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 1.1875rem;
+}
+
+main {
+  padding-top: 1.25rem !important;
+  padding-bottom: 2rem !important;
+}
+
+/* More hills at the bottom, which stay there even when a page is short. */
+@media screen {
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+  }
+}
+
+footer .wrap {
+  margin-bottom: 1.25rem;
+  color: var(--soft);
+}
+
+footer .hills {
+  height: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+/* Search and filters */
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.search .box {
+  position: relative;
+  flex: 1 1 14rem;
+  max-width: 30rem;
+}
+
+.search input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--green);
+  border-radius: 1.5rem;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+}
+
+.search input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.filters fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.search label,
+.filters legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--title);
+  font-family: var(--typed);
+  font-weight: 700;
+}
+
+.filters button {
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem;
+  border: 1.5px solid var(--green);
+  border-radius: 1.5rem;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  background: var(--sky);
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.filters button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+/* The jokes, in a speech bubble just below the search box and as wide. */
+.said {
+  display: block;
+  position: relative;
+  margin-top: 0.85rem;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid var(--green);
+  border-radius: 1.1rem;
+  background: var(--sky);
+  color: var(--title);
+  font-family: var(--typed);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.said:empty {
+  display: none;
+}
+
+/* Says so plainly first when nothing matched. */
+.said .none {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--ink);
+  font: 1.0625rem/1.4 var(--book);
+}
+
+/* The bubble's pointer */
+.said::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 1.6rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: solid var(--green);
+  border-width: 1.5px 0 0 1.5px;
+  background: var(--sky);
+  transform: rotate(45deg);
+}
+
+.filters .result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  margin: 0 0 0.75rem;
+  color: var(--soft);
+}
+
+/* On a phone the box speaks for itself, so its label is only read aloud. */
+@media (max-width: 39.99rem) {
+  .search label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (min-width: 40rem) {
+  .search label,
+  .filters legend {
+    width: 9.5rem;
+  }
+}
+
+/* Recipe list */
+.group {
+  margin-bottom: 2rem;
+}
+
+.group h2 {
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--green);
+  font-size: 1.625rem;
+}
+
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  column-gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group li {
+  position: relative;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.group h3 {
+  font-size: 1.1875rem;
+}
+
+.group h3 a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.2em;
+}
+
+/* The whole entry is clickable, not just the title. */
+.group h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.group li:hover h3 a {
+  color: var(--title);
+  text-decoration-color: currentcolor;
+}
+
+.group li p {
+  margin: 0.3rem 0 0;
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.group .glance {
+  color: var(--ink);
+  font-family: var(--typed);
+}
+
+/* Recipe page */
+.recipe,
+.recipe .original {
+  max-width: 46rem;
+}
+
+.recipe {
+  margin: 0 auto;
+}
+
+.recipe h1 {
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--green);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+}
+
+/* Only on printed cards. */
+.corner {
+  display: none;
+}
+
+.description {
+  margin: 1rem 0;
+  font-size: 1.125rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  font-family: var(--typed);
+}
+
+.facts p {
+  margin: 0;
+}
+
+.facts .part {
+  white-space: nowrap;
+}
+
+.content h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.content h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.content ul,
+.content ol {
+  margin: 0;
+  padding-inline-start: 1.6rem;
+}
+
+.content li {
+  margin-bottom: 0.5rem;
+}
+
+.content li p {
+  margin: 0;
+}
+
+.content li::marker {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* Ingredients are short lines, so set them two across. */
+@media (min-width: 40rem) {
+  .content #ingredients ~ ul:not(#ingredients ~ h2 ~ ul) {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  .content #ingredients ~ ul:not(#ingredients ~ h2 ~ ul) > li {
+    break-inside: avoid;
+  }
+}
+
+/* These lists are short lines, so they can sit closer than the steps do. */
+@media screen {
+  .content #ingredients ~ ul:not(#ingredients ~ h2 ~ ul) > li {
+    margin-bottom: 0.3rem;
+    line-height: 1.45;
+  }
+
+  .content h2 + h3 {
+    margin-top: 0;
+  }
+}
+
+.original {
+  margin: 3rem 0 0;
+}
+
+.original img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.original figcaption {
+  margin-top: 0.5rem;
+  color: var(--soft);
+}

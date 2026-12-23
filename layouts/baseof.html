@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en-us" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <header class="top">
+    <div class="wrap{{ if .IsPage }} narrow{{ end }}">
+      <div class="bar">
+        {{- if not .IsHome }}
+        <a href="{{ site.Home.RelPermalink }}">← All recipes</a>
+        {{- end }}
+        <button type="button" class="theme" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+        </button>
+      </div>
+      {{- if .IsHome }}
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Description }}</p>
+      {{- end }}
+    </div>
+    <div class="scene" aria-hidden="true">
+      {{- if .IsHome }}
+      <svg class="mountains" viewBox="0 0 252 80"><path class="ink" d="M4 78L36 20l32 58z"/><path class="ink" d="M38 27l5 26M44 37l6 26"/><path class="ink" d="M140 78L176 16l36 62z"/><path class="ink" d="M178 23l6 28M185 35l7 28"/><path class="ink" d="M46 78L86 8l40 70z"/><path class="ink" d="M88 15l6 32M96 29l8 32"/><path class="ink" d="M196 78L222 36l26 42z"/><path class="ink" d="M224 43l4 19M228 49l5 19"/><path class="ink" d="M104 78L132 34l28 44z"/><path class="ink" d="M134 41l4 20M139 47l6 20"/></svg>
+      {{- end }}
+    <svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="far" d="M0 62C140 18 300 14 460 48S760 84 900 40s220-34 300-14v94H0z"/>
+      <path class="near" d="M0 92C120 100 230 40 400 44s260 62 430 52 240-58 370-40v64H0z"/>
+      <path class="trail" d="M234 103C246 110 310 107 360 99S480 84 580 92s170-2 250-14 90-34 130-40"/>
+      <path class="page" d="M0 104C140 112 260 118 420 114S900 110 1200 76v44H0z"/>
+    </svg>
+      {{ partial "bag-end.html" . }}
+      <svg class="tree" style="left:4%;bottom:48%;--s:1" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree few" style="left:7.2%;bottom:36%;--s:0.8" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree few" style="left:10%;bottom:46%;--s:1.1" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree few" style="left:31%;bottom:46%;--s:0.9" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree" style="left:34%;bottom:52%;--s:1.1" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree few" style="left:37.2%;bottom:44%;--s:0.85" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree few" style="left:58%;bottom:38%;--s:1" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree" style="left:61%;bottom:32%;--s:0.8" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree" style="left:86%;bottom:34%;--s:0.9" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree few" style="left:89%;bottom:22%;--s:1.1" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree" style="left:92.5%;bottom:38%;--s:0.85" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer>
+    <p class="wrap{{ if .IsPage }} narrow{{ end }}">Have a recipe we'd like? <a href="{{ site.Params.shareLink }}">Share it</a>.</p>
+    <div class="scene" aria-hidden="true">
+      <svg class="hills" viewBox="0 0 1200 90" preserveAspectRatio="none">
+        <path class="far" d="M0 46C170 12 330 8 520 36S880 62 1200 18v72H0z"/>
+        <path class="near" d="M0 60C190 86 390 44 620 54S990 88 1200 56v34H0z"/>
+      </svg>
+      <svg class="tree" style="left:9%;bottom:58%;--s:1" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree" style="left:12.5%;bottom:48%;--s:0.8" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree few" style="left:41%;bottom:44%;--s:0.9" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree" style="left:81%;bottom:48%;--s:0.85" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+      <svg class="tree" style="left:85%;bottom:56%;--s:1.1" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+    </div>
+  </footer>
+</body>
+</html>

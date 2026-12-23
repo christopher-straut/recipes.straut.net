@@ -1,0 +1,20 @@
+# Every tag a recipe can use. The site won't build if a recipe has a tag that
+# isn't listed here. The order here is the order on the home page.
+types:
+  - Breakfast
+  - Mains
+  - Sides
+  - Snacks & Appetizers
+  - Desserts
+  - Drinks
+
+cuisines:
+  - American
+  - Chinese
+  - French
+  - Indian
+  - Italian
+  - Japanese
+  - Mediterranean
+  - Mexican
+  - Thai

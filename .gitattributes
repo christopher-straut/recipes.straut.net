@@ -1,0 +1,9 @@
+# Normalize line endings so diffs stay clean when the repo moves
+# between Windows and Linux.
+#
+# *text=auto:
+#   - text files are normalized to LF when committed (what's stored in git)
+#   - on checkout, git uses LF on Unix and CRLF on Windows
+#
+# Binary files (images, etc.) are detected automatically and never converted.
+* text=auto

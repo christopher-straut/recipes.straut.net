@@ -1,0 +1,83 @@
+# Secret replies in the search box.
+#
+# search: what someone types. It has to be the whole search, but capitals and
+#         punctuation don't matter.
+# say:    the reply.
+# find:   optional. Searches for this instead, so the joke comes with recipes.
+#         Without it, the search runs on what was typed.
+
+# Food words
+
+- search: ["breakfast", "second breakfast"]
+  say: "We've had one, yes. What about second breakfast?"
+  find: breakfast
+
+- search: ["elevenses"]
+  say: "I don't think he knows about elevenses, Pip."
+  find: snacks
+
+- search: ["lunch", "luncheon", "afternoon tea", "dinner", "supper"]
+  say: "What about elevenses? Luncheon? Afternoon tea? Dinner? Supper?"
+  find: mains
+
+- search: ["potato", "potatoes", "po-ta-toes", "po-tay-toes"]
+  say: "Po-ta-toes! Boil 'em, mash 'em, stick 'em in a stew."
+  find: potato
+
+- search: ["tater", "taters"]
+  say: "What's taters, precious?"
+  find: potato
+
+- search: ["fish"]
+  say: "Spoiling nice fish! Give it to us raw, and wriggling!"
+
+- search: ["chicken", "turkey"]
+  say: "Crunchable birdses, precious!"
+
+- search: ["bird", "birds", "birdses"]
+  say: "Crunchable birdses, precious!"
+  find: chicken
+
+- search: ["tomato", "tomatoes", "sausage", "sausages", "bacon"]
+  say: "Tomatoes, sausages, nice crispy bacon."
+
+- search: ["mushroom", "mushrooms"]
+  say: "A shortcut to mushrooms!"
+
+- search: ["pork"]
+  say: "The salted pork is particularly good!"
+
+- search: ["meat", "beef", "steak", "steaks"]
+  say: "Looks like meat's back on the menu, boys!"
+
+- search: ["beer", "pint", "pints", "drink", "drinks"]
+  say: "It comes in pints? I'm getting one!"
+  find: drinks
+
+# Names
+
+- search: ["lembas", "lembas bread"]
+  say: "One small bite fills the stomach of a grown man. Pippin had four."
+  find: cornbread
+
+- search: ["mordor"]
+  say: "One does not simply walk into Mordor. Pack snacks."
+  find: snacks
+
+- search: ["gollum", "smeagol", "precious", "my precious"]
+  say: "We wants it. We needs it."
+  find: desserts
+
+- search: ["gandalf"]
+  say: "Dinner is never late. Nor is it early. It arrives precisely when it means to."
+
+# layouts/home.json adds "treebeard" to recipes that can't be rushed.
+- search: ["treebeard"]
+  say: "Don't be hasty. These take time."
+
+- search: ["bilbo", "eleventy-one"]
+  say: "Today is my one hundred and eleventh birthday!"
+  find: cake
+
+- search: ["shire", "the shire", "hobbit", "hobbits", "bag end"]
+  say: "Look for the round green door."

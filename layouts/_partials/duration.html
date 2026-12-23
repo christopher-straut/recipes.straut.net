@@ -1,0 +1,7 @@
+{{- /* Turns minutes into "45 min", "2 hr", or "1 hr 15 min". */ -}}
+{{- $hours := div (int .) 60 -}}
+{{- $minutes := mod (int .) 60 -}}
+{{- $parts := slice -}}
+{{- if $hours }}{{ $parts = $parts | append (printf "%d hr" $hours) }}{{ end -}}
+{{- if $minutes }}{{ $parts = $parts | append (printf "%d min" $minutes) }}{{ end -}}
+{{- return delimit $parts " " -}}
