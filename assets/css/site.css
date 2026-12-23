@@ -34,15 +34,15 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #1e241c;
-  --ink: #e5e3d3;
-  --soft: #b2b6a1;
-  --rule: #3f4a39;
+  --paper: #1c1c1b;
+  --ink: #e8e6df;
+  --soft: #b3b1a9;
+  --rule: #3b3b38;
   --title: #c5d9a8;
-  --green: #9dbb7b;
-  --on-green: #1c2319;
-  --field: #262e23;
-  --sky: #2a3529;
+  --green: #8fab70;
+  --on-green: #1a1c18;
+  --field: #262625;
+  --sky: #26282a;
   --far-hill: #33432f;
   --near-hill: #3c4f34;
   --ink-line: #93ae76;
