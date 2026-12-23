@@ -27,7 +27,7 @@ servings: 1 steak per person
 2. **Soften the butter:** Cut 1 or 2 thin pats per steak. Set them on a different plate.
 3. **Heat the oven and the pan:** Set the oven to 350°F. Heat a cast iron pan over medium to medium-high heat, hot enough to brown the meat but not burn the oil.
 4. **Add the oil:** Pour a little avocado oil in the pan and swirl to coat the bottom.
-5. **Sear the steaks:** Turn your range hood or vent on high, if you have one. Put the steaks in the pan for 2 minutes on each side. A splatter screen catches flying oil.
+5. **Sear the steaks:** Turn your range hood or vent on high, if you have one. Put the steaks in the pan for 2 minutes on each side. If you have a splatter screen, lay it over the pan to catch the flying oil.
 6. **Move them to the oven:** Push an oven-safe thermometer probe into the very center of the thinnest steak. Put the pan in the oven right away.
 7. **Take them out when you hit your target temp:** See the notes below. Use an oven mitt. The handle is hot! Move the steaks to a clean plate so they can rest.
 8. **Let the steaks rest 5 minutes:** Top them with plenty of black pepper and the butter.
