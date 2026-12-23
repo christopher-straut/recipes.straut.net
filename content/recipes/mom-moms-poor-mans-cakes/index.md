@@ -11,6 +11,8 @@ time:
   cook: 25
   total: 40
 servings: 24
+image: ["card-front.jpg", "card-back.jpg"]
+caption: "Original recipe card, front and back"
 ---
 
 ## Ingredients

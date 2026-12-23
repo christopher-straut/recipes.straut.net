@@ -10,6 +10,7 @@
 - Put one ingredient on each line, with its amount.
 - Use only the types and cuisines in `data/tags.yml`, spelled the same way.
 - Don't use photos from other websites. A photo of their own recipe card is fine.
+- If there's a photo of a card, also type out exactly what it says, as CONTRIBUTING.md explains. Don't fix the spelling. Ask them to check it against the card, especially anything marked `[?]`.
 - The site is public. Use first names only, and ask before naming anyone besides the person sharing the recipe.
 - Add one recipe per branch, and don't change anything else.
 

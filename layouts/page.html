@@ -45,16 +45,27 @@
     {{ .Content }}
   </div>
 
-  {{- with .Params.image }}
-  {{- $image := $.Resources.Get . }}
-  {{- if not $image }}{{ errorf "%s: can't find the image %q" $.File.Path . }}{{ end }}
-  {{- with $image }}
-  {{- $small := partial "web-image.html" . }}
-  <figure class="original">
-    <a href="{{ .RelPermalink }}"><img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.Params.caption }}" loading="lazy"></a>
-    <figcaption>{{ $.Params.caption }}</figcaption>
-  </figure>
-  {{- end }}
+  {{- $images := partial "images.html" . }}
+  {{- with $images }}
+  {{- $texts := slice }}
+  <div class="original">
+    <figure>
+      {{- range $i, $name := . }}
+      {{- $image := $.Resources.Get $name }}
+      {{- if not $image }}{{ errorf "%s: can't find the image %q" $.File.Path $name }}{{ end }}
+      {{- with $image }}
+      {{- $small := partial "web-image.html" . }}
+      {{- $text := $.Resources.Get (replaceRE `\.[^.]+$` ".txt" $name) }}
+      {{- with $text }}{{ $texts = $texts | append . }}{{ end }}
+      <a href="{{ .RelPermalink }}"><img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.Params.caption }}{{ if gt (len $images) 1 }} ({{ add $i 1 }} of {{ len $images }}){{ end }}{{ if $text }}, typed out below{{ end }}" loading="lazy"></a>
+      {{- end }}
+      {{- end }}
+      <figcaption>{{ $.Params.caption }}</figcaption>
+    </figure>
+    {{- with $texts }}
+    {{- partial "card-text.html" . }}
+    {{- end }}
+  </div>
   {{- end }}
 </article>
 {{ end }}

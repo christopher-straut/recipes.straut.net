@@ -1,0 +1,16 @@
+{{- /* What the cards say, from the text files with the same names: card.txt for card.jpg. */ -}}
+    <details>
+      <summary>Read the card</summary>
+      <div class="card-text">
+        {{- range . }}
+        {{- $text := trim (replace .Content "\r" "") "\n " }}
+        {{- range split (replaceRE `\n\s*\n` "\n\n" $text) "\n\n" }}
+        <p>
+          {{- range split . "\n" }}
+          <span>{{ . }}</span>
+          {{- end }}
+        </p>
+        {{- end }}
+        {{- end }}
+      </div>
+    </details>

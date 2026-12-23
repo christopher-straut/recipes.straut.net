@@ -130,11 +130,13 @@ draft: true
 | `time` | Minutes. A total of 45 or less is listed as Quick. |
 | `time.chill` | Only for a long chill, such as `"overnight"`. It keeps the recipe off the Quick list. |
 | `servings` | How many it serves, or how much it makes. |
-| `image`, `caption` | Optional picture shown below the recipe, such as a handwritten card. Put the file in the recipe's folder. Don't copy photos from other websites. |
+| `image`, `caption` | Optional picture shown below the recipe, such as a handwritten card. Put the file in the recipe's folder. For more than one, like the front and back of a card, use `["card-front.jpg", "card-back.jpg"]`. Don't copy photos from other websites. |
 
 The allowed types and cuisines are in [data/tags.yml](data/tags.yml). Add new ones there first.
 
-**You shall not pass!** The site won't build if a type or cuisine doesn't match that list exactly, or if `types`, `shared_by`, or `cost` is missing. It also stops if there's a picture in the recipe's folder but no `image` line for it. The message says which recipe to fix. There's no spell check for the rest, so read it over before you send it.
+**If the picture has writing on it,** type out what it says in a plain text file with the same name, such as `card.txt` for `card.jpg`. That puts a "Read the card" link under the picture, for anyone who can't see it or can't make out the handwriting. Copy it line by line, with the spelling just as it is. Put `[?]` after anything you're not sure of, and leave out last names.
+
+**You shall not pass!** The site won't build if a type or cuisine doesn't match that list exactly, or if `types`, `shared_by`, or `cost` is missing. It also stops if there's a picture in the recipe's folder that isn't on the `image` line, or a text file with no picture to match. The message says which recipe to fix. There's no spell check for the rest, so read it over before you send it.
 
 ### The recipe
 

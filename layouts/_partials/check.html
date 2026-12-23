@@ -23,8 +23,20 @@
     {{- errorf "%s: health must be healthy or indulgent, or left out" $file -}}
   {{- end -}}
 {{- end -}}
-{{- if not .Params.image -}}
-  {{- range .Resources.ByType "image" -}}
-    {{- errorf "%s: %s is in the folder but won't show up. Add image: %q, or delete the # in front of it" $file .Name .Name -}}
+{{- $images := partial "images.html" . -}}
+{{- $names := slice -}}
+{{- range .Resources.ByType "image" -}}
+  {{- $names = $names | append .Name -}}
+{{- end -}}
+{{- with complement $images $names -}}
+  {{- $all := $images | append . -}}
+  {{- $line := printf "image: %s" (jsonify (index $all 0)) -}}
+  {{- if gt (len $all) 1 -}}{{- $line = printf "image: %s, in the order you want them," (jsonify $all) -}}{{- end -}}
+  {{- errorf "%s: the image line is missing %s. Make it say %s with no # in front of it" $file (delimit . ", ") $line -}}
+{{- end -}}
+{{- range .Resources.ByType "text" -}}
+  {{- $name := replaceRE `\.[^.]+$` "" .Name -}}
+  {{- if not (in (apply $names "replaceRE" `\.[^.]+$` "" ".") $name) -}}
+    {{- errorf "%s: %s won't show up, because there's no picture named %s to go with it" $file .Name $name -}}
   {{- end -}}
 {{- end -}}

@@ -1,0 +1,6 @@
+{{- /* The names of a recipe's pictures, as a list. image can be one name or several. */ -}}
+{{- $images := slice -}}
+{{- with .Params.image -}}
+  {{- $images = cond (reflect.IsSlice .) . (slice .) -}}
+{{- end -}}
+{{- return $images -}}
