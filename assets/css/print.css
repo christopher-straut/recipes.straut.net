@@ -175,4 +175,9 @@
     height: 8pt;
     border: 0.75pt solid var(--green);
   }
+
+  /* The card's own edge is enough space after the last line. */
+  .content > :last-child {
+    margin-bottom: 0;
+  }
 }
