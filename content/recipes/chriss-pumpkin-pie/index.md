@@ -28,7 +28,7 @@ servings: 8
 
 ## Instructions
 1. Cut the pie pumpkin in half and remove the stem. Cutting it laterally makes it easier since the knife doesn't have to pass through the tough top and bottom.
-2. Scoop out the seeds and stringy bits.
+2. Scoop out the seeds and stringy bits. This is the time to enlist your children and have them chant, "Scoop the goop!"
 3. Place both pumpkin halves on a foil-lined baking sheet, cut side up, so they act like bowls and don't leak juice. Bake at 350°F for 1 hour or until the flesh easily separates from the skin with a fork.
 4. Scoop out the cooked pumpkin flesh and transfer it to a food processor. Discard the thin outer skin.
 5. Add all remaining ingredients except the graham cracker shell to the food processor.
