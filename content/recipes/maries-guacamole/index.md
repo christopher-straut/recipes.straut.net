@@ -2,6 +2,7 @@
 title: "Marie's Guacamole"
 description: "Avocado mashed into seasoned lime juice, with red onion, jalapeño, cilantro, and tomato. Ready in 10 minutes."
 shared_by: "Chris"
+added: 2026-12-23
 types: ["Snacks & Appetizers"]
 cuisines: ["Mexican"]
 cost: 1

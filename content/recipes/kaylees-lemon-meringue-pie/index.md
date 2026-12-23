@@ -2,6 +2,7 @@
 title: "Kaylee's Lemon Meringue Pie"
 description: "A bright, silky lemon filling poured into a store-bought graham cracker crust and topped with a fluffy toasted meringue."
 shared_by: "Chris"
+added: 2026-05-02
 types: ["Desserts"]
 cuisines: ["American"]
 cost: 1

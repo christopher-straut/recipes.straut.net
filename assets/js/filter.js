@@ -7,6 +7,8 @@ const status = form.querySelector("[role=status]");
 const said = form.querySelector(".said"); // Where the jokes go
 const reset = form.querySelector("[type=reset]");
 const buttons = [...form.querySelectorAll("fieldset button")];
+const newest = document.querySelector(".newest");
+const open = form.querySelector(".open"); // Phones only: shows and hides the filter buttons
 const recipes = [...document.querySelectorAll("[data-filters]")];
 
 const isOn = (button) => button.getAttribute("aria-pressed") === "true";
@@ -36,6 +38,13 @@ function loadIngredients() {
     .catch(() => {}); // Searching names and descriptions still works
 }
 
+function sayNone(place, plain, joke = "We must starve, precious!") {
+  const none = document.createElement("span");
+  none.className = "none";
+  none.textContent = plain;
+  place.replaceChildren(none, " ", joke);
+}
+
 function update() {
   const chosen = buttons.filter(isOn).map((b) => b.value);
   const typed = words(search.value);
@@ -43,12 +52,13 @@ function update() {
   const wanted = joke?.find ? words(joke.find) : typed;
 
   const shown = new Set();
+  let found = false; // Whether the search finds anything before the buttons narrow it
   for (const recipe of recipes) {
     const url = new URL(recipe.querySelector("a").href).pathname;
     const has = recipe.dataset.filters.split(" ");
-    const match =
-      chosen.every((value) => has.includes(value)) &&
-      wanted.every((start) => text.get(url).some((word) => finds(start, word)));
+    const inSearch = wanted.every((start) => text.get(url).some((word) => finds(start, word)));
+    const match = inSearch && chosen.every((value) => has.includes(value));
+    found ||= inSearch;
     recipe.hidden = !match;
     if (match) shown.add(url);
   }
@@ -58,14 +68,14 @@ function update() {
 
   const count = shown.size;
   status.textContent = `${count} ${count === 1 ? "recipe" : "recipes"}`;
-  said.textContent = joke ? joke.say : count === 0 ? "We must starve, precious!" : "";
-  if (count === 0) {
-    const none = document.createElement("span");
-    none.className = "none";
-    none.textContent = "No recipes match that yet.";
-    said.prepend(none, " ");
-  }
+  said.textContent = joke ? joke.say : "";
+  // The bubble points at the search box, so it's only for a search that finds
+  // nothing. When the buttons are what ruled everything out, say so below them.
+  if (!found) sayNone(said, "No recipes match that yet.", joke?.say);
+  else if (count === 0) sayNone(status, "No recipes match all of those yet.");
+  open.textContent = chosen.length ? `Filters (${chosen.length})` : "Filters";
   reset.hidden = !chosen.length && !search.value;
+  newest.hidden = !reset.hidden; // Only while every recipe is showing
 
   const address = [];
   if (typed.length) address.push(`q=${encodeURIComponent(search.value.trim())}`);
@@ -82,6 +92,10 @@ search.addEventListener("input", () => {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   search.blur(); // Puts the phone keyboard away
+});
+
+open.addEventListener("click", () => {
+  open.setAttribute("aria-expanded", open.getAttribute("aria-expanded") !== "true");
 });
 
 form.addEventListener("click", ({ target }) => {
@@ -101,8 +115,16 @@ form.addEventListener("reset", (event) => {
   search.value = "";
   buttons.forEach((b) => set(b, false));
   update();
-  buttons[0].focus();
+  (open.offsetParent ? open : buttons[0]).focus();
 });
+
+// Many fonts sit a little high, and each device has its own. Measure the one in
+// use, so the text can be nudged to the middle of the search box and buttons.
+const pen = document.createElement("canvas").getContext("2d");
+pen.font = `100px ${getComputedStyle(search).fontFamily}`;
+const letter = pen.measureText("H");
+const high = (letter.actualBoundingBoxAscent - letter.fontBoundingBoxAscent + letter.fontBoundingBoxDescent) / 2;
+if (high) form.style.setProperty("--nudge", `${high / 100}em`);
 
 const address = new URLSearchParams(location.search);
 const saved = (address.get("show") || "").split(",");

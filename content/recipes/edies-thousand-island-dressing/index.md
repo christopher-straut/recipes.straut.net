@@ -2,6 +2,7 @@
 title: "Edie's Thousand Island Dressing"
 description: "Mayonnaise, relish, and ketchup with a little Tabasco and Worcestershire, from Betty Mae's best friend, Edie."
 shared_by: "Chris"
+added: 2026-12-23
 types: ["Sides"]
 cuisines: ["American"]
 cost: 1

@@ -15,6 +15,9 @@
 {{- if not .Params.shared_by -}}
   {{- errorf "%s: add shared_by, with the first name of whoever is sharing the recipe" $file -}}
 {{- end -}}
+{{- if not (findRE `^\d{4}-\d\d-\d\d` (printf "%v" .Params.added)) -}}
+  {{- errorf "%s: add the date you're adding it, like this: added: 2026-12-23" $file -}}
+{{- end -}}
 {{- if not (in (slice 1 2 3) .Params.cost) -}}
   {{- errorf "%s: cost must be 1, 2, or 3" $file -}}
 {{- end -}}

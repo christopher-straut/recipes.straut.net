@@ -2,6 +2,7 @@
 title: "Betty Mae's Shrimp Dip"
 description: "A creamy chilled shrimp dip with cheddar, green onions, and a touch of Tabasco."
 shared_by: "Chris"
+added: 2026-04-30
 types: ["Snacks & Appetizers"]
 cuisines: ["American"]
 cost: 2

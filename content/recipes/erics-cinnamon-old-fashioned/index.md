@@ -2,6 +2,7 @@
 title: "Eric's Cinnamon Old Fashioned"
 description: "Double-oaked bourbon with cinnamon syrup and two kinds of bitters, poured over one big ice cube and finished with lemon."
 shared_by: "Chris"
+added: 2026-12-23
 types: ["Drinks"]
 cuisines: ["American"]
 cost: 2

@@ -2,6 +2,7 @@
 title: "Tomatillo Salsa Verde"
 description: "Broiled tomatillos chopped up with onion, cilantro, lime, and jalapeño. Good with chips or spooned over tacos."
 shared_by: "Chris"
+added: 2026-12-23
 types: ["Snacks & Appetizers"]
 cuisines: ["Mexican"]
 cost: 1

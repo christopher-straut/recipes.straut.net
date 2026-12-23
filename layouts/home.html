@@ -24,6 +24,8 @@
       <span class="said" aria-live="polite"></span>
     </span>
   </p>
+  <button type="button" class="open" aria-expanded="false" aria-controls="choices">Filters</button>
+  <div id="choices">
   {{- $rows := slice
     (dict "label" "Show me" "names" hugo.Data.tags.types "pickOne" true)
     (dict "label" "That are" "names" (slice "Quick" "Cheap" "Healthy" "Indulgent" "Holiday"))
@@ -41,7 +43,21 @@
   </fieldset>
   {{- end }}
   {{- end }}
+  </div>
   <p class="result"><span role="status"></span> <button type="reset" hidden>Show all</button></p>
+  {{- /* Dates can come through as a date or as text, so compare just the 2026-12-23 part. */ -}}
+  {{- $dated := slice }}
+  {{- range $page := $recipes }}
+  {{- $dated = $dated | append (dict "added" (substr (printf "%v" .Params.added) 0 10) "page" $page) }}
+  {{- end }}
+  <section class="newest">
+    <h2>Newest</h2>
+    <ul>
+      {{- range first 3 (sort $dated "added" "desc") }}
+      <li><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
 </form>
 
 {{- range $type := hugo.Data.tags.types }}

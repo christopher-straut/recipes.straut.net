@@ -2,6 +2,7 @@
 title: "Mom-mom's Poor Man's Cakes"
 description: "Mom-mom's version of an old-fashioned boiled raisin cake, also known as war cake or Depression cake. Moist and spiced, with no eggs, milk, or butter."
 shared_by: "Chris"
+added: 2026-05-02
 types: ["Desserts"]
 cuisines: ["American"]
 cost: 1

@@ -2,6 +2,7 @@
 title: "Chicken Tikka Masala"
 description: "Chicken marinated in yogurt and spices, seared until it chars at the edges, then simmered in a creamy tomato sauce."
 shared_by: "Chris"
+added: 2026-05-03
 types: ["Mains"]
 cuisines: ["Indian"]
 cost: 2

@@ -2,6 +2,7 @@
 title: "Chris's Cast-Iron Filet Mignon"
 description: "Thick, prime steaks seared in cast iron, finished in the oven, and topped with black pepper and butter. It's very simple, and it never fails."
 shared_by: "Chris"
+added: 2026-12-23
 types: ["Mains"]
 cuisines: ["American"]
 cost: 3

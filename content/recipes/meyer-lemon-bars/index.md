@@ -2,6 +2,7 @@
 title: "Meyer Lemon Bars"
 description: "Bright, tangy Meyer lemon filling baked over a tender shortbread crust. Simple, classic, and perfect for spring."
 shared_by: "Chris"
+added: 2026-05-02
 types: ["Desserts"]
 cuisines: ["American"]
 cost: 1

@@ -2,6 +2,7 @@
 title: "Fish Tacos with Garlic-Lime Crema"
 description: "Tilapia baked with cumin and cayenne, tucked into charred corn tortillas with crunchy cabbage, avocado, and cotija, and finished with a tangy garlic-lime crema."
 shared_by: "Chris"
+added: 2026-05-02
 types: ["Mains"]
 cuisines: ["Mexican"]
 cost: 2

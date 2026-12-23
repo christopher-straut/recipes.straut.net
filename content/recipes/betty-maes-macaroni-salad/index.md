@@ -2,6 +2,7 @@
 title: "Betty Mae's Macaroni Salad"
 description: "Macaroni with boiled eggs, sweet pickles, celery, and onion. It rests overnight with a splash of vinegar, and the mayonnaise goes in right before you eat."
 shared_by: "Chris"
+added: 2026-12-23
 types: ["Sides"]
 cuisines: ["American"]
 cost: 1

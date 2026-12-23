@@ -79,6 +79,7 @@ Lines that start with `#` are switched off, and the notes say when to turn them 
 title: "Fluffy Pancakes"
 description: "Quick, fluffy pancakes for a slow morning."
 shared_by: "Chris"
+added: 2026-12-23
 types: ["Breakfast"]
 cuisines: ["American"]
 cost: 1
@@ -122,6 +123,7 @@ draft: true
 | `title` | The recipe's name. |
 | `description` | A sentence that makes someone want to cook it. |
 | `shared_by` | Your first name. |
+| `added` | Today's date, like `2026-12-23`. The three newest recipes are listed on the home page. |
 | `types` | The part it plays in a meal. If people graze on it before or without a meal, it's Snacks & Appetizers. Use two only if you really serve it both ways. |
 | `cuisines` | Any that apply, or `[]` for none. |
 | `cost` | Rough cost per serving: `1` cheap, `2` moderate, `3` expensive. |
@@ -136,7 +138,7 @@ The allowed types and cuisines are in [data/tags.yml](data/tags.yml). Add new on
 
 **If the picture has writing on it,** type out what it says in a plain text file with the same name, such as `card.txt` for `card.jpg`. That puts a "Read the card" link under the picture, for anyone who can't see it or can't make out the handwriting. Copy it line by line, with the spelling just as it is. Put `[?]` after anything you're not sure of, and leave out last names.
 
-**You shall not pass!** The site won't build if a type or cuisine doesn't match that list exactly, or if `types`, `shared_by`, or `cost` is missing. It also stops if there's a picture in the recipe's folder that isn't on the `image` line, or a text file with no picture to match. The message says which recipe to fix. There's no spell check for the rest, so read it over before you send it.
+**You shall not pass!** The site won't build if a type or cuisine doesn't match that list exactly, or if `types`, `shared_by`, `added`, or `cost` is missing. It also stops if there's a picture in the recipe's folder that isn't on the `image` line, or a text file with no picture to match. The message says which recipe to fix. There's no spell check for the rest, so read it over before you send it.
 
 ### The recipe
 

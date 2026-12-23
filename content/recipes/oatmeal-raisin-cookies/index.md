@@ -2,6 +2,7 @@
 title: "Oatmeal Raisin Cookies"
 description: "Soft, chewy oatmeal raisin cookies with brown sugar, cinnamon, and fresh nutmeg, plus walnuts if you like them."
 shared_by: "Chris"
+added: 2026-12-19
 types: ["Desserts"]
 cuisines: ["American"]
 cost: 1

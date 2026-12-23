@@ -2,6 +2,7 @@
 title: "Air Fryer Fingerling Potatoes"
 description: "Crispy, golden air fryer fingerling potatoes with paprika, garlic, and parsley — a fast side that's tender on the inside and crackly on the outside."
 shared_by: "Chris"
+added: 2026-11-21
 types: ["Sides"]
 cuisines: ["American"]
 cost: 1

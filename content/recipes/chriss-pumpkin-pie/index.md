@@ -2,6 +2,7 @@
 title: "Chris's Homemade Pumpkin Pie"
 description: "A classic pumpkin pie made entirely from scratch using a roasted pie pumpkin."
 shared_by: "Chris"
+added: 2026-05-02
 types: ["Desserts"]
 cuisines: ["American"]
 cost: 1

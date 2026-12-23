@@ -2,6 +2,7 @@
 title: "Cast Iron Skillet Cornbread"
 description: "Buttermilk cornbread with a crisp, buttery crust, thanks to a cast iron skillet that heats up along with the oven."
 shared_by: "Chris"
+added: 2026-04-30
 types: ["Sides"]
 cuisines: ["American"]
 cost: 1

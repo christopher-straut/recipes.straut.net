@@ -2,6 +2,7 @@
 title: "Mom-mom's Gingerbread Men"
 description: "A beloved family recipe for deeply spiced, roll-out gingerbread men made with molasses and warm holiday spices."
 shared_by: "Chris"
+added: 2026-05-02
 types: ["Desserts"]
 cuisines: ["American"]
 cost: 1
