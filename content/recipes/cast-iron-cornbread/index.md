@@ -33,7 +33,7 @@ caption: "My cornbread, baked in the cast iron pan that was handed down from Ed 
 
 ## Instructions
 
-1. **Heat the pan:** Put a 9-inch cast iron skillet in the oven and set it to 425°F. Starting with a hot skillet is what gives the cornbread its crust.
+1. **Heat the pan:** Put a 10-inch cast iron skillet in the oven and set it to 425°F. Starting with a hot skillet is what gives the cornbread its crust.
 2. **Mix the batter:** Stir all the dry ingredients together in a large bowl. In a second bowl, beat the eggs, then whisk in both milks. Pour the wet mixture over the dry and stir until no floury streaks are left.
 3. **Add the butter:** Set aside roughly 1 tablespoon of the melted butter for the skillet and stir the rest into the batter.
 4. **Grease the skillet:** When the oven is fully hot, turn it down to 375°F and lift the skillet out with a thick oven mitt. Brush the butter you saved over the inside, including up the sides.
