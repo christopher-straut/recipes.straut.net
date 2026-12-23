@@ -11,6 +11,8 @@ time:
   cook: 25
   total: 55
 servings: 8
+image: "cornbread.jpg"
+caption: "My cornbread, baked in the cast iron pan that was handed down from Ed to my dad to me"
 ---
 
 ## Ingredients
