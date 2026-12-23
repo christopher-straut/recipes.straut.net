@@ -35,6 +35,7 @@ servings: 1 steak per person
 
 ## Notes
 
+- **What size pan?** I use a 12-inch Lodge, and it fits four filets well.
 - **Is the pan ready?** Every stove is different, so you'll get a feel for yours. Heat the pan empty for 5 to 10 minutes. When a drop of water dances around and disappears, add the oil. Lots of smoke? Take it off the heat for a minute.
 - **When is the meat done?** I pull mine at 120°F, and they usually come out a perfect medium-rare, because steak keeps cooking while it rests. Your thermometer and oven aren't mine, though. Start at 125°F and find your own way.
 - **Have some steaks that are thicker than others?** No problem! Put the probe in the thinnest one, because it'll be done first. Once you hit your target temp, take that steak out, move the probe to the next thinnest, and put the pan back in.
