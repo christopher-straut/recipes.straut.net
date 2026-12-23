@@ -1,6 +1,6 @@
 ---
 title: "Eric's S'mores Old Fashioned"
-description: "Double-oaked bourbon with demerara syrup and chocolate bitters, in a glass rimmed with chocolate and graham cracker, topped with a toasted marshmallow."
+description: "Eric first made these for us at his fall campfire in 2026, and they were delicious. Double-oaked bourbon with demerara syrup and chocolate bitters, in a glass rimmed with chocolate and graham cracker, topped with a toasted marshmallow."
 shared_by: "Chris"
 added: 2026-12-23
 types: ["Drinks"]
